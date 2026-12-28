@@ -1,0 +1,294 @@
+<style>
+  :root{--blue:#3b6ea5;--blue-deep:#2c5683;--blue-soft:#e8eef6;--paper:#f0f4f8;--card:#fff;--ink:#1e293b;--ink-soft:#475569;--ink-muted:#94a3b8;--rule:#e2e8f0;--green:#3b8268;--amber:#c8841d;--red:#b8443c;}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);padding:20px 12px;line-height:1.5;font-feature-settings:"tnum";font-variant-numeric:tabular-nums;font-size:15px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:680px;margin:0 auto}
+  .header .brand{font-size:11px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.18em;font-weight:700}
+  .header h1{font-size:26px;font-weight:700;margin:4px 0 0;color:var(--blue-deep);letter-spacing:-0.02em}
+  .header .week{font-size:14px;color:var(--ink-soft);margin-top:2px}
+  .narrative{background:var(--blue-soft);border-left:4px solid var(--blue);padding:14px 16px;border-radius:10px;font-size:15px;font-weight:500;margin:22px 0 24px;line-height:1.55}
+  .narrative strong{color:var(--blue-deep)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+  .card{background:var(--card);border-radius:12px;padding:14px 14px;box-shadow:0 1px 3px rgba(30,41,59,.06)}
+  .card-label{font-size:10px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:700}
+  .card-value{font-size:24px;font-weight:700;color:var(--ink);margin-top:4px;letter-spacing:-0.02em;line-height:1.1}
+  .card-sub{font-size:11px;color:var(--ink-soft);margin-top:3px;font-weight:500;line-height:1.35}
+  .delta-up{color:var(--green);font-weight:700}.delta-down{color:var(--red);font-weight:700}
+  .section-title{font-size:14px;color:var(--ink);font-weight:700;margin:28px 0 10px;padding:0 2px}
+  .section-title .icon{margin-right:6px}
+  .chart-wrap{background:var(--card);border-radius:12px;padding:10px;box-shadow:0 1px 3px rgba(30,41,59,.06)}
+  .chart-wrap img{width:100%;height:auto;display:block;border-radius:8px}
+  .chart-legend{font-size:10.5px;color:var(--ink-muted);margin-top:8px;padding:0 4px;line-height:1.7}
+  .chart-legend span{display:inline-block;margin-right:12px}
+  .legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:4px}
+  .twocol{display:grid;grid-template-columns:1fr;gap:10px}
+  .col{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(30,41,59,.06)}
+  .col-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px}
+  .col-title.in{color:var(--green)}.col-title.out{color:var(--amber)}
+  .col-total{font-size:20px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+  .item-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;padding:5px 0;border-top:1px solid var(--rule);gap:12px}
+  .item-row:first-of-type{border-top:none}
+  .item-row .amt{font-weight:600;color:var(--ink);white-space:nowrap}
+  .item-row .desc{color:var(--ink-soft)}
+  .subs-table{background:var(--card);border-radius:12px;padding:4px;box-shadow:0 1px 3px rgba(30,41,59,.06);overflow-x:auto}
+  .subs-table table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .subs-table th{text-align:left;font-weight:600;color:var(--ink-muted);padding:9px 10px;font-size:10px;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid var(--rule)}
+  .subs-table td{padding:9px 10px;border-bottom:1px solid var(--rule);color:var(--ink)}
+  .subs-table tr:last-child td{border-bottom:none}
+  .subs-table .amt{text-align:right;font-weight:600;white-space:nowrap}
+  .badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap}
+  .badge.printed{background:#dbeafe;color:#1e40af}
+  .badge.mailed{background:#ede9fe;color:#6b21a8}
+  .badge.delivered{background:#fef3c7;color:#92400e}
+  .badge.cleared{background:#d1fae5;color:#065f46}
+  .badge.pending{background:#fee2e2;color:#991b1b}
+  .badge.partial{background:#fed7aa;color:#9a3412}
+  .badge.confirmed{background:#dcfce7;color:#166534}
+  .proj-list,.todo-list,.dayplan{background:var(--card);border-radius:12px;padding:2px 0;box-shadow:0 1px 3px rgba(30,41,59,.06);list-style:none;margin:0}
+  .proj-list li{padding:11px 14px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:10px}
+  .proj-list li:last-child{border-bottom:none}
+  .proj-total{padding:11px 14px;background:#f8fafc;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink);border-radius:0 0 12px 12px}
+  .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+  .dot.red{background:var(--red)}.dot.amber{background:var(--amber)}.dot.green{background:var(--green)}.dot.gray{background:var(--ink-muted)}
+  .proj-name{flex:1;font-size:13.5px;color:var(--ink);font-weight:500}
+  .proj-status{font-size:11.5px;color:var(--ink-soft);text-align:right;white-space:nowrap}
+  .proj-status .key{font-weight:600;color:var(--ink)}
+  .info-note{font-size:11.5px;color:var(--ink-muted);font-style:italic;padding:8px 14px 12px;line-height:1.4}
+  .todo-list li{padding:11px 14px;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--ink);line-height:1.45}
+  .todo-list li:last-child{border-bottom:none}
+  .todo-list li::before{content:"\2610 ";margin-right:6px;color:var(--ink-muted);font-weight:600}
+  .dayplan li{padding:11px 14px;border-bottom:1px solid var(--rule);display:flex;gap:14px;font-size:13px;align-items:flex-start;line-height:1.45}
+  .dayplan li:last-child{border-bottom:none}
+  .dayplan .day{font-weight:700;color:var(--blue-deep);width:48px;flex-shrink:0;font-size:12px;letter-spacing:0.04em}
+  .dayplan .day.warn{color:var(--red)}
+  .dayplan .body{flex:1}
+  .dayplan .flow{font-weight:700;font-size:12.5px;margin-bottom:2px}
+  .dayplan .flow.out{color:var(--red)}
+  .dayplan .flow.in{color:var(--green)}
+  .dayplan .flow.mixed{color:var(--ink)}
+  .dayplan .desc{color:var(--ink-soft);font-size:12.5px}
+  .week-summary{background:#1e293b;color:#f8fafc;border-radius:12px;padding:14px 16px;margin-top:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+  .week-summary .lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;font-weight:700;margin-bottom:4px}
+  .week-summary .val{font-size:18px;font-weight:700;letter-spacing:-0.02em}
+  .week-summary .val.out{color:#fca5a5}
+  .week-summary .val.in{color:#86efac}
+  .week-summary .val.net{color:#fcd34d}
+  .week-summary .sub{font-size:10.5px;color:#94a3b8;margin-top:2px}
+  .footer{text-align:center;margin-top:30px;font-size:11px;color:var(--ink-muted);padding:12px}
+  @media(min-width:560px){
+    body{padding:28px 14px;font-size:15px}
+    .cards{grid-template-columns:repeat(4,1fr)}
+    .twocol{grid-template-columns:1fr 1fr}
+    .header h1{font-size:30px}
+  }
+
+  /* collapsible category groups */
+  details.catg{background:var(--card);border-radius:10px;margin-bottom:6px;box-shadow:0 1px 3px rgba(30,41,59,.05);overflow:hidden}
+  details.catg summary{cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;list-style:none;font-size:13.5px;font-weight:600;color:var(--ink);outline:none}
+  details.catg summary::-webkit-details-marker{display:none}
+  details.catg summary::after{content:"+";color:var(--ink-muted);font-weight:400;font-size:20px;line-height:1;margin-left:8px;transition:transform .15s}
+  details.catg[open] summary::after{content:"\2212"}
+  details.catg .catg-icon{font-size:14px;margin-right:8px;display:inline-block}
+  details.catg .catg-amt{font-weight:700;color:var(--ink);margin-left:auto;padding-right:4px;letter-spacing:-0.01em}
+  details.catg .catg-body{padding:4px 14px 12px;border-top:1px solid var(--rule);background:#fafbfc}
+  details.catg .catg-body .item-row{font-size:12.5px;padding:5px 0;border-top:1px solid #eef2f7}
+  details.catg .catg-body .item-row:first-of-type{border-top:none;padding-top:8px}
+  details.catg .catg-body .subnote{font-size:11.5px;color:var(--ink-muted);font-style:italic;padding:4px 0 2px;line-height:1.4}
+  .flow-totals{background:#1e293b;color:#f8fafc;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .flow-totals .flow-lbl{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;font-weight:700}
+  .flow-totals .flow-amt{font-size:22px;font-weight:700;letter-spacing:-0.02em}
+  .flow-totals.in .flow-amt{color:#86efac}
+  .flow-totals.out .flow-amt{color:#fca5a5}
+
+  /* compact collapsible for headsup items + daily flow */
+  details.catg.compact{margin-bottom:4px}
+  details.catg.compact summary{padding:10px 14px;font-size:13px;font-weight:500;color:var(--ink)}
+  details.catg.compact summary::after{font-size:18px}
+  details.catg.compact .catg-body{padding:0 14px 10px}
+  details.catg.compact .catg-body p{margin:6px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+  details.catg.compact .tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;padding:2px 7px;border-radius:99px;margin-right:8px;vertical-align:middle}
+  details.catg.compact .tag.q{background:#fef3c7;color:#92400e}
+  details.catg.compact .tag.warn{background:#fee2e2;color:#991b1b}
+  details.catg.compact .tag.go{background:#d1fae5;color:#065f46}
+  details.catg.compact .tag.info{background:#dbeafe;color:#1e40af}
+  details.catg.dayrow summary{padding:11px 14px}
+  details.catg.dayrow .day-prefix{font-weight:700;color:var(--blue-deep);width:48px;flex-shrink:0;font-size:12px;letter-spacing:0.04em;display:inline-block}
+  details.catg.dayrow .day-prefix.warn{color:var(--red)}
+  details.catg.dayrow .day-flow{font-weight:700;font-size:12.5px;margin-left:4px}
+  details.catg.dayrow .day-flow.out{color:var(--red)}
+  details.catg.dayrow .day-flow.in{color:var(--green)}
+  details.catg.dayrow .day-flow.mixed{color:var(--ink)}
+  details.catg.dayrow .catg-amt{display:none}
+  details.catg.dayrow .catg-body{padding:6px 14px 12px 62px}
+  details.catg.dayrow .catg-body .desc{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+
+  /* mobile: allow long status to wrap inside its flex column; table cells wrap text naturally */
+  @media(max-width:559px){
+    .proj-status{white-space:normal !important}
+    .subs-table table{font-size:12px}
+    .subs-table th,.subs-table td{padding:7px 6px}
+    .subs-table td:first-child{white-space:nowrap}
+  }
+
+  .status-banner{border-radius:14px;padding:16px 18px;margin:18px 0 6px;display:flex;
+    gap:13px;align-items:flex-start;box-shadow:0 1px 3px rgba(30,41,59,.08)}
+  .status-banner.ok{background:#e8f5ee;border-left:5px solid var(--green)}
+  .status-banner.watch{background:#fdf3e3;border-left:5px solid var(--amber)}
+  .status-banner .sb-icon{font-size:26px;line-height:1}
+  .status-banner .sb-title{font-size:16px;font-weight:800;letter-spacing:-0.01em}
+  .status-banner.ok .sb-title{color:#1c5c43}
+  .status-banner.watch .sb-title{color:#8a5a12}
+  .status-banner .sb-text{font-size:13.5px;color:var(--ink-soft);margin-top:3px;line-height:1.5}
+  .status-banner .sb-text strong{color:inherit}
+  .card-delta{font-size:11px;font-weight:700;margin-top:3px}
+  .card-delta.up{color:var(--green)} .card-delta.down{color:var(--red)} .card-delta.flat{color:var(--ink-muted)}
+  .split-head{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;
+    color:var(--ink-muted);margin:14px 2px 6px}
+  .group-head{font-size:12px;font-weight:800;color:var(--blue-deep);margin:14px 2px 6px;
+    display:flex;align-items:center;gap:6px}
+  .actions{background:var(--card);border-radius:12px;padding:4px 0;box-shadow:0 1px 3px rgba(30,41,59,.06);
+    list-style:none;margin:0}
+  .actions li{padding:13px 16px;border-bottom:1px solid var(--rule);display:flex;gap:11px;
+    align-items:flex-start;font-size:13.5px;line-height:1.45}
+  .actions li:last-child{border-bottom:none}
+  .actions .num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--blue);
+    color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .actions .a-body{flex:1;color:var(--ink)} .actions .a-body .why{color:var(--ink-soft);font-size:12px;margin-top:2px}
+  .keybox{background:#f8fafc;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;
+    margin-top:14px;font-size:11.5px;color:var(--ink-soft);line-height:1.7}
+  .keybox b{color:var(--ink)}
+  .dayrow.trough summary{background:#fff7ed} .dayrow.trough .day-prefix{color:var(--amber)}
+
+  /* inline cash-path chart */
+  .cashchart{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
+  .cashchart .grid{stroke:var(--rule);stroke-width:1}
+  .cashchart .axislbl{fill:var(--ink-muted);font-size:10px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .cashchart .floorlbl{fill:var(--amber);font-size:9.5px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .cashchart .ptlbl{fill:var(--ink);font-size:10.5px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+
+  .proj-name a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(59,110,165,.38)}
+  .proj-name a:hover{border-bottom-color:var(--blue)}
+  .proj-name a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(59,110,165,.38)}
+  .proj-name a:hover{border-bottom-color:var(--blue)}
+  .proj-name a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(59,110,165,.38)}
+  .proj-name a:hover{border-bottom-color:var(--blue)}@media(max-width:559px){.proj-list li{flex-wrap:wrap}.proj-list li .proj-name{flex:1 1 100%}.proj-list li .proj-status{flex:1 1 100%;text-align:left}}</style>
+<!-- FIDELITY: changed=week-and-bridge reason=week-12-21-to-12-25-bridge-ties-to-live-citizens-12-28 -->
+<!-- FIDELITY: added=watch reason=low-is-below-the-floor-this-week -->
+<!-- FIDELITY: dropped=delta-up reason=net-is-negative-this-week -->
+<!-- FIDELITY: added=delta-down reason=net-is-negative-this-week -->
+<!-- FIDELITY: dropped=ok reason=low-is-below-the-floor-this-week -->
+<!-- FIDELITY: dropped=confirmed reason=no-confirmed-to-write-check-this-week -->
+<!-- FIDELITY: dropped=delivered reason=no-released-check-this-week -->
+<div class="wrap">
+  <h1>Weekly Recap <span class="sub">12/21/2026 – 12/25/2026</span></h1>
+
+  
+
+  <div class="status-banner watch">
+    <span class="sb-icon">⚠️</span>
+    <div>
+      <div class="sb-title">Low $18,998.24 on Thu 01/21/2027, after the weekly Tithe</div>
+      <div class="sb-text">Checking <strong>$49,209.92</strong> (Mon 12/28/2026, available). Low through 01/25/2027: $16,644.61 under the $35,642.85 floor (12 days below it). Andersen paid $7,580.01 on 12/24/2026, against $19,091.10 modelled.<br><strong>Conditions.</strong> Counts on $38,422.86 of job balances arriving 12/31/2026, a date no client has confirmed: without them the account goes below zero on 01/14/2027, low <strong>−$15,582.33</strong> (01/21/2027). Also counts on $16,132.79 a week from Andersen: if the next three deposits repeat $7,580.01, the low is about <strong>−$4,094.26</strong> (01/21/2027), even with the job balances.</div>
+    </div>
+  </div>
+
+  <div class="info-note"><strong>Today:</strong> $49,209.92 is above the floor, but the day is projected to end at $32,245.90, under it, if today’s modelled checks clear.</div>
+  <div class="info-note"><strong>Not in the forecast:</strong> bringing Capital One back to its ceiling ($4,075.38); the US Bank 0532 card minimum, about $151.00 around 01/16/2027 (estimate from the last one); $412.15 more on Hybrid Air’s account (inv 135 and 146); and Moshe’s $10,000.00. Travelers $1,734.33 on 01/21/2027 is in, as an estimate of the renewed rate.</div>
+  <div class="info-note"><strong>Since last week’s page:</strong> $77,313.39 − $5,037.98 posted late on 12/18/2026 (Capital One $2,500.00 and checks #4161 Teixeira’s Carpentry, #4158 Gerson da Silva Junior, #4051 AJ Cleaning) + $8,230.01 in − $27,424.77 out − $2,433.96 posted today (AT&amp;T, New York Life) − $1,436.77 in two bank holds = <strong>$49,209.92</strong>.</div>
+  <div class="info-note"><strong>Why the low moved:</strong> last week’s page had $36,328.96 on Wed 12/30/2026 and ended 01/18/2027. The new low, $18,998.24 on Thu 01/21/2027, comes after that page ended.</div>
+  <details class="catg"><summary><span class="catg-icon">📉</span>What moved the low<span class="catg-amt">−$30,212.39</span></summary><div class="catg-body"><div class="item-row"><span class="desc">Andersen: paid $7,580.01 vs $19,091.10 modelled; the weekly average is now $16,132.79</span><span class="amt">−$20,386.02</span></div><div class="item-row"><span class="desc">Tithe: follows the lower Andersen money</span><span class="amt">+$1,742.77</span></div><div class="item-row"><span class="desc">Payroll and payroll taxes</span><span class="amt">+$1,975.62</span></div><div class="item-row"><span class="desc">Everything else (routine debits, small bills, a hold)</span><span class="amt">+$2,841.90</span></div><div class="item-row"><span class="desc">Bills and payroll after 01/18/2027, not on the last page</span><span class="amt">−$16,386.66</span></div><div class="item-row"><span class="desc"><strong>From $49,210.63 on 01/18/2027 (last page) to the low $18,998.24</strong></span><span class="amt"><strong>−$30,212.39</strong></span></div></div></details>
+
+  <div class="cards">
+    <div class="card"><div class="card-label">Checking (Mon 12/28/2026)</div>
+      <div class="card-value">$49.2K</div><div class="card-sub">$49,209.92 available, after $1,436.77 of bank holds</div></div>
+    <div class="card"><div class="card-label">Money in (week)</div>
+      <div class="card-value">$8.2K</div><div class="card-sub">$8,230.01 · 2 credits</div></div>
+    <div class="card"><div class="card-label">Money out (week)</div>
+      <div class="card-value">$27.4K</div><div class="card-sub">$27,424.77 · net <span class="delta-down">−$19,194.76</span></div></div>
+    <div class="card"><div class="card-label">Cap One over the ceiling</div>
+      <div class="card-value">$4.1K over</div><div class="card-sub">$57,075.38 incl. $575.85 pending = $4,075.38 over the $53,000.00 ceiling. The forecast has only the $1,218.43 minimum (01/05/2027)</div></div>
+  </div>
+
+  <div class="section-title"><span class="icon">💵</span>Where the money moved · this week</div>
+
+  <div class="flow-totals in"><span class="flow-lbl">▼ Money In</span><span class="flow-amt">$8.2K</span></div>
+  <details class="catg"><summary><span class="catg-icon">🏠</span>Andersen (RBA)<span class="catg-amt">+$7,580.01</span></summary><div class="catg-body"><div class="item-row"><span class="desc">Thu 12/24/2026 · Andersen Corpor · remittance MPG99263115, 2 lines</span><span class="amt">+$7,580.01</span></div></div></details><details class="catg"><summary><span class="catg-icon">💳</span>Refund · Atlantic Shower Door<span class="catg-amt">+$650.00</span></summary><div class="catg-body"><div class="item-row"><span class="desc">Wed 12/23/2026 · refund, 14 Guernsey St</span><span class="amt">+$650.00</span></div></div></details><details class="catg"><summary><span class="catg-icon">📋</span>Andersen did not pay<span class="catg-amt">$10,614.99</span></summary><div class="catg-body"><div class="item-row"><span class="desc">Symone, Randolph · completion and lead-safe forms missing; asked Gui 12/24/2026</span><span class="amt">$4,059.99</span></div><div class="item-row"><span class="desc">Haines, Lowell · Andersen said forms were missing; sent 12/24/2026, but the customer did not date the completion form</span><span class="amt">$3,205.00</span></div><div class="item-row"><span class="desc">Schwartz, Marblehead · completion and lead-safe forms missing; asked Gui 12/24/2026</span><span class="amt">$1,380.00</span></div><div class="item-row"><span class="desc">Linskey, Quincy · reason not confirmed; both forms missing on our side; asked Gui 12/24/2026</span><span class="amt">$1,020.00</span></div><div class="item-row"><span class="desc">Kass, Watertown · paid short; emailed Andersen 12/24/2026, no reply found</span><span class="amt">$950.00</span></div></div></details>
+
+  <div class="flow-totals out"><span class="flow-lbl">▲ Money Out</span><span class="flow-amt">$27.4K</span></div>
+  <details class="catg"><summary><span class="catg-icon">✍️</span>Checks (payroll &amp; subs)<span class="catg-amt">−$18,930.39</span></summary><div class="catg-body"><div class="item-row"><span class="desc">Tue 12/22/2026 · check #4184 · MK Plumbing finals, 70 Robin + 14 Guernsey</span><span class="amt">−$3,720.00</span></div><div class="item-row"><span class="desc">Wed 12/23/2026 · check #4179 · Guilherme Souza</span><span class="amt">−$2,000.00</span></div><div class="item-row"><span class="desc">Mon 12/21/2026 · check #4162 · Luiz Henrique de Assis</span><span class="amt">−$1,835.20</span></div><div class="item-row"><span class="desc">Tue 12/22/2026 · check #4180 · Hadassa Lima</span><span class="amt">−$1,600.00</span></div><div class="item-row"><span class="desc">Wed 12/23/2026 · check #4182 · Gustavo de Souza</span><span class="amt">−$1,600.00</span></div><div class="item-row"><span class="desc">Wed 12/23/2026 · check #4178 · Teixeira&#x27;s Carpentry Corp</span><span class="amt">−$1,528.00</span></div><div class="item-row"><span class="desc">Wed 12/23/2026 · check #4176 · Gerson da Silva Junior</span><span class="amt">−$1,495.00</span></div><div class="item-row"><span class="desc">Tue 12/22/2026 · check #4183 · SkyTech inv 84, 26 Lee St</span><span class="amt">−$1,080.00</span></div><div class="item-row"><span class="desc">Tue 12/22/2026 · check #4152 · SkyTech (Davidson), 51 Cedar St</span><span class="amt">−$1,000.00</span></div><div class="item-row"><span class="desc">Mon 12/21/2026 · check #4168 · MGP Services inv 1311, 14 Guernsey</span><span class="amt">−$900.00</span></div><div class="item-row"><span class="desc">Thu 12/24/2026 · check #4174 · Claudio Maribondo</span><span class="amt">−$865.19</span></div><div class="item-row"><span class="desc">Wed 12/23/2026 · check #4175 · Ederson Oliveira</span><span class="amt">−$851.00</span></div><div class="item-row"><span class="desc">Mon 12/21/2026 · check #4169 · Northeast Seamless Gutters inv 1657, 14 Guernsey</span><span class="amt">−$456.00</span></div></div></details><details class="catg"><summary><span class="catg-icon">🧾</span>Payroll taxes<span class="catg-amt">−$2,535.31</span></summary><div class="catg-body"><div class="item-row"><span class="desc">Wed 12/23/2026 · Payroll taxes (BILO draft)</span><span class="amt">−$1,950.10</span></div><div class="item-row"><span class="desc">Wed 12/23/2026 · Payroll taxes (BILO draft)</span><span class="amt">−$498.76</span></div><div class="item-row"><span class="desc">Wed 12/23/2026 · Payroll taxes (BILO draft)</span><span class="amt">−$86.45</span></div></div></details><details class="catg"><summary><span class="catg-icon">🚚</span>Bills, loans &amp; other<span class="catg-amt">−$5,959.07</span></summary><div class="catg-body"><div class="item-row"><span class="desc">Mon 12/21/2026 · Atlantic Shower Door (card)</span><span class="amt">−$1,431.25</span></div><div class="item-row"><span class="desc">Tue 12/22/2026 · Travelers insurance</span><span class="amt">−$1,343.09</span></div><div class="item-row"><span class="desc">Mon 12/21/2026 · New York Life premium</span><span class="amt">−$1,000.00</span></div><div class="item-row"><span class="desc">Mon 12/21/2026 · New York Life premium</span><span class="amt">−$1,000.00</span></div><div class="item-row"><span class="desc">Mon 12/21/2026 · Home Depot card payment</span><span class="amt">−$646.00</span></div><div class="item-row"><span class="desc">Mon 12/21/2026 · Ally auto loan</span><span class="amt">−$400.00</span></div><div class="item-row"><span class="desc">Mon 12/21/2026 · Atlantic Shower Door (card)</span><span class="amt">−$103.06</span></div><div class="item-row"><span class="desc">Thu 12/24/2026 · Primo water</span><span class="amt">−$26.57</span></div><div class="item-row"><span class="desc">Wed 12/23/2026 · Home Depot (debit card, personal)</span><span class="amt">−$9.10</span></div></div></details>
+
+  <div class="info-note"><strong>In:</strong> Andersen $7,580.01 and a $650.00 Atlantic refund. <strong>Out:</strong> $18,930.39 of checks, $2,535.31 of payroll taxes and $5,959.07 of other items.</div>
+
+  <div class="section-title"><span class="icon">📉</span>Cash path · today through 01/25/2027</div>
+  <div class="catg-body">
+    <svg class="cashchart" viewBox="0 0 680 285" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cash path 12/28/2026 through 01/25/2027: starts at 49,210 dollars, lowest 18,998 dollars on Thu 01/21/2027, 16,645 dollars below the 35,643 dollar floor"><rect x="52" y="22" width="608" height="116.4" fill="#3b8268" opacity="0.06"/><rect x="52" y="138.4" width="608" height="93.6" fill="#b8443c" opacity="0.09"/><line class="grid" x1="52" y1="232.0" x2="660" y2="232.0"/><text class="axislbl" x="46" y="235.3" text-anchor="end">$0K</text><line class="grid" x1="52" y1="179.5" x2="660" y2="179.5"/><text class="axislbl" x="46" y="182.8" text-anchor="end">$20K</text><line class="grid" x1="52" y1="127.0" x2="660" y2="127.0"/><text class="axislbl" x="46" y="130.3" text-anchor="end">$40K</text><line class="grid" x1="52" y1="74.5" x2="660" y2="74.5"/><text class="axislbl" x="46" y="77.8" text-anchor="end">$60K</text><line class="grid" x1="52" y1="22.0" x2="660" y2="22.0"/><text class="axislbl" x="46" y="25.3" text-anchor="end">$80K</text><line class="grid" x1="52" y1="138.4" x2="660" y2="138.4" stroke="#c8841d" stroke-dasharray="4 3"/><text class="floorlbl" x="290" y="150.4">$35,643 floor</text><line class="grid" x1="52" y1="85.4" x2="660" y2="85.4" stroke="#c8841d" stroke-dasharray="2 4" opacity="0.6"/><text class="floorlbl" x="656" y="80.4" text-anchor="end">$55,844 warning line</text><polyline points="52.0,147.4 73.7,148.7 95.4,152.6 117.1,81.2 138.9,82.5 160.6,82.5 182.3,82.5 204.0,85.8 225.7,90.8 247.4,107.0 269.1,130.6 290.9,124.4 312.6,125.2 334.3,125.4 356.0,126.7 377.7,128.2 399.4,135.5 421.1,157.0 442.9,137.6 464.6,137.6 486.3,137.8 508.0,139.1 529.7,140.5 551.4,154.0 573.1,182.1 594.9,162.2 616.6,162.2 638.3,162.2 660.0,170.7" fill="none" stroke="#3b8268" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52.0" cy="147.4" r="3.5" fill="#c8841d"/><text class="axislbl" x="52.0" y="248" text-anchor="start">12/28</text><circle cx="73.7" cy="148.7" r="2.2" fill="#c8841d"/><circle cx="95.4" cy="152.6" r="2.2" fill="#c8841d"/><circle cx="117.1" cy="81.2" r="2.2" fill="#3b8268"/><circle cx="138.9" cy="82.5" r="2.2" fill="#3b8268"/><circle cx="160.6" cy="82.5" r="2.2" fill="#3b8268"/><circle cx="182.3" cy="82.5" r="2.2" fill="#3b8268"/><circle cx="204.0" cy="85.8" r="2.2" fill="#3b8268"/><text class="axislbl" x="204.0" y="248" text-anchor="middle">01/04</text><circle cx="225.7" cy="90.8" r="2.2" fill="#3b8268"/><circle cx="247.4" cy="107.0" r="2.2" fill="#3b8268"/><circle cx="269.1" cy="130.6" r="2.2" fill="#3b8268"/><circle cx="290.9" cy="124.4" r="2.2" fill="#3b8268"/><circle cx="312.6" cy="125.2" r="2.2" fill="#3b8268"/><circle cx="334.3" cy="125.4" r="2.2" fill="#3b8268"/><circle cx="356.0" cy="126.7" r="2.2" fill="#3b8268"/><text class="axislbl" x="356.0" y="248" text-anchor="middle">01/11</text><circle cx="377.7" cy="128.2" r="2.2" fill="#3b8268"/><circle cx="399.4" cy="135.5" r="2.2" fill="#3b8268"/><circle cx="421.1" cy="157.0" r="2.2" fill="#c8841d"/><circle cx="442.9" cy="137.6" r="2.2" fill="#3b8268"/><circle cx="464.6" cy="137.6" r="2.2" fill="#3b8268"/><circle cx="486.3" cy="137.8" r="2.2" fill="#3b8268"/><circle cx="508.0" cy="139.1" r="2.2" fill="#c8841d"/><text class="axislbl" x="508.0" y="248" text-anchor="middle">01/18</text><circle cx="529.7" cy="140.5" r="2.2" fill="#c8841d"/><circle cx="551.4" cy="154.0" r="2.2" fill="#c8841d"/><circle cx="573.1" cy="182.1" r="3.5" fill="#c8841d"/><circle cx="594.9" cy="162.2" r="2.2" fill="#c8841d"/><circle cx="616.6" cy="162.2" r="2.2" fill="#c8841d"/><circle cx="638.3" cy="162.2" r="2.2" fill="#c8841d"/><circle cx="660.0" cy="170.7" r="3.5" fill="#c8841d"/><text class="axislbl" x="660.0" y="248" text-anchor="end">01/25</text><text class="ptlbl" x="52.0" y="138.4" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke">$32.2K</text><text class="ptlbl" x="566.1" y="203.1" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">$19.0K</text><text class="ptlbl" x="660.0" y="161.7" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">$23.3K</text></svg>
+    <div class="desc">Low <strong>$18,998.24 on Thu 01/21/2027</strong>, only if the job balances and Andersen arrive as modelled (conditions at the top). Includes Hybrid Air $3,104.30 as a placeholder and Oxbow’s three checks.</div>
+    <div class="subnote" style="margin-top:10px">Window closes $23,349.03 on 01/25/2027, on the same conditions.</div>
+  </div>
+
+  <div class="week-summary">
+    <div><div class="lbl">Checking today</div><div class="val net">$49.2K</div><div class="sub">available</div></div>
+    <div><div class="lbl">Net this week</div><div class="val out">−$19.2K</div><div class="sub">in minus out</div></div>
+    <div><div class="lbl">Low through 01/25/2027 (Thu 01/21/2027)</div><div class="val net">$19.0K</div><div class="sub">−$15.6K without the job balances</div></div>
+  </div>
+
+  <div class="section-title"><span class="icon">📋</span>Receivables — what’s outstanding</div>
+
+  <div class="group-head">Sent and still unpaid</div>
+  <ul class="proj-list">
+    <li style="flex-wrap:wrap"><span class="dot amber"></span><span class="proj-name" style="min-width:0">Moshe Yanai · 55 Leicester St · invoice 93</span><span class="proj-status" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;max-width:100%"><span class="key" style="white-space:nowrap">$10,000.00</span><span class="badge partial" style="white-space:nowrap;margin:0">Due 01/08/2027</span></span><div class="info-note" style="flex:1 1 100%;font-style:normal;padding:0 0 0 19px;margin:-4px 0 0;color:var(--ink-soft)">sent by Rafael 12/09/2026 · not in the forecast: no payment date, and no answer from Moshe as of 12/15/2026</div></li>
+    <li style="flex-wrap:wrap"><span class="dot amber"></span><span class="proj-name" style="min-width:0">Chris Heaton · 14 Guernsey St · Progress invoice (inv Heaton-0012)</span><span class="proj-status" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;max-width:100%"><span class="key" style="white-space:nowrap">$6,476.96</span><span class="badge pending" style="white-space:nowrap;margin:0">Overdue</span></span><div class="info-note" style="flex:1 1 100%;font-style:normal;padding:0 0 0 19px;margin:-4px 0 0;color:var(--ink-soft)">open in QBO, due 11/14/2026 (44 days overdue) · read 12/28/2026</div></li>
+    <li class="proj-total"><span>Sent, awaiting payment</span><span>$16,476.96</span></li>
+  </ul>
+  <div class="group-head">Job balances expected by 12/31/2026 · BuilderTrend read 12/22/2026 12:39</div>
+  <ul class="proj-list">
+    <li style="flex-wrap:wrap"><span class="dot amber"></span><span class="proj-name" style="min-width:0">Bob Rochford · 70 Robin St</span><span class="proj-status" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;max-width:100%"><span class="key" style="white-space:nowrap">$15,565.36</span></span><div class="info-note" style="flex:1 1 100%;font-style:normal;padding:0 0 0 19px;margin:-4px 0 0;color:var(--ink-soft)">Rafael 12/15/2026: Bob settles the final at the walkthrough. Final inspection booked 01/04/2027. Change order 0014 Chimney Repointing – All Four Sides $4,025.00 waiting for his approval since 11/25/2026, NOT in this balance (if approved: $19,590.36). Nothing invoiced is open.</div></li><li style="flex-wrap:wrap"><span class="dot amber"></span><span class="proj-name" style="min-width:0">Chris Heaton · 14 Guernsey St</span><span class="proj-status" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;max-width:100%"><span class="key" style="white-space:nowrap">$12,003.31</span></span><div class="info-note" style="flex:1 1 100%;font-style:normal;padding:0 0 0 19px;margin:-4px 0 0;color:var(--ink-soft)">Rafael 12/15/2026: paused, waiting for the shower door and final inspection. 12/24/2026: Chris wants it all finished; inspection booked 01/04/2027. Only invoice Heaton-0012 $6,476.96 is sent (overdue since 11/14/2026). The unsent draft Final Invoice Heaton-0013 $6,028.74 is $502.39 above the $5,526.35 left on the contract: fix it before it goes out.</div></li><li style="flex-wrap:wrap"><span class="dot amber"></span><span class="proj-name" style="min-width:0">Paula Smith · 51 Cedar St Unit C</span><span class="proj-status" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;max-width:100%"><span class="key" style="white-space:nowrap">$4,880.46</span></span><div class="info-note" style="flex:1 1 100%;font-style:normal;padding:0 0 0 19px;margin:-4px 0 0;color:var(--ink-soft)">Rafael 12/15/2026: siding and punch list being finished. 12/21/2026: Paula sent more items; window parts due 01/08/2027. Not yet invoiced.</div></li><li style="flex-wrap:wrap"><span class="dot amber"></span><span class="proj-name" style="min-width:0">Gillian Haney · 26 Lee St</span><span class="proj-status" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;max-width:100%"><span class="key" style="white-space:nowrap">$5,973.73</span></span><div class="info-note" style="flex:1 1 100%;font-style:normal;padding:0 0 0 19px;margin:-4px 0 0;color:var(--ink-soft)">Rafael 12/15/2026: job ready, only the handles left to install. Not yet invoiced.</div></li>
+    <li class="proj-total"><span>Expected by 12/31/2026</span><span>$38,422.86</span></li>
+  </ul>
+  <div class="info-note"><strong>Not yet invoiced: $31,945.90</strong>, three days before the date the forecast counts on. Two final inspections are booked for 01/04/2027, after that date. Rafael: are the 26 Lee handles in, so we can invoice it? Heaton’s balance includes his open invoice, so it is counted once.</div>
+
+  <div class="section-title"><span class="icon">🧾</span>Payables &amp; the check schedule</div>
+
+  <div class="group-head">Written but not yet cashed</div>
+  <div class="subs-table"><table>
+    <tr><th>#</th><th>Payee</th><th class="amt">Amount</th><th>Where it is</th></tr>
+    <tr><td>4172</td><td style="min-width:200px">All People Church (last week’s Tithe)</td><td class="amt" style="white-space:nowrap">$6,003.65</td><td style="min-width:170px"><span class="badge printed" style="white-space:nowrap;margin:0">Printed</span><div style="font-size:11.5px;color:var(--ink-soft);margin-top:3px;white-space:normal">printed 12/18/2026; not cashed yet · modelled Mon 12/28/2026</div></td></tr><tr><td>4127</td><td style="min-width:200px">Oxbow Electrical inv 1275, 70 Robin</td><td class="amt" style="white-space:nowrap">$5,600.00</td><td style="min-width:170px"><span class="badge partial" style="white-space:nowrap;margin:0">Held</span><div style="font-size:11.5px;color:var(--ink-soft);margin-top:3px;white-space:normal">to be handed Tue 12/29/2026 (Pedro) · modelled Thu 12/31/2026</div></td></tr><tr><td>4171</td><td style="min-width:200px">P&amp;T Flooring Corp, second 50%</td><td class="amt" style="white-space:nowrap">$2,612.50</td><td style="min-width:170px"><span class="badge printed" style="white-space:nowrap;margin:0">Printed</span><div style="font-size:11.5px;color:var(--ink-soft);margin-top:3px;white-space:normal">handover pending; receipts sent to sign 12/24/2026 · modelled Mon 12/28/2026</div></td></tr><tr><td>4177</td><td style="min-width:200px">Luiz Henrique de Assis</td><td class="amt" style="white-space:nowrap">$1,570.15</td><td style="min-width:170px"><span class="badge printed" style="white-space:nowrap;margin:0">Printed</span><div style="font-size:11.5px;color:var(--ink-soft);margin-top:3px;white-space:normal">payroll week ending 12/19/2026; not cashed yet · modelled Mon 12/28/2026</div></td></tr><tr><td>4173</td><td style="min-width:200px">Antonio Augusto Tuler</td><td class="amt" style="white-space:nowrap">$1,185.46</td><td style="min-width:170px"><span class="badge pending" style="white-space:nowrap;margin:0">On hold</span><div style="font-size:11.5px;color:var(--ink-soft);margin-top:3px;white-space:normal">a bank hold of this amount matches it; already out of the balance</div></td></tr><tr><td>4181</td><td style="min-width:200px">Eder Fernando dos Santos</td><td class="amt" style="white-space:nowrap">$1,150.00</td><td style="min-width:170px"><span class="badge printed" style="white-space:nowrap;margin:0">Printed</span><div style="font-size:11.5px;color:var(--ink-soft);margin-top:3px;white-space:normal">payroll week ending 12/19/2026; not cashed yet · modelled Mon 12/28/2026</div></td></tr><tr><td>4170</td><td style="min-width:200px">South Shore Spray Foam, 70 Robin</td><td class="amt" style="white-space:nowrap">$903.30</td><td style="min-width:170px"><span class="badge printed" style="white-space:nowrap;margin:0">Pickup</span><div style="font-size:11.5px;color:var(--ink-soft);margin-top:3px;white-space:normal">pickup at the office; not cashed yet · modelled Mon 12/28/2026</div></td></tr><tr><td>4186</td><td style="min-width:200px">All People Church (this week’s Tithe)</td><td class="amt" style="white-space:nowrap">$758.00</td><td style="min-width:170px"><span class="badge printed" style="white-space:nowrap;margin:0">Printed</span><div style="font-size:11.5px;color:var(--ink-soft);margin-top:3px;white-space:normal">printed 12/28/2026; to be handed to Rafael · modelled Wed 12/30/2026</div></td></tr><tr><td>4139</td><td style="min-width:200px">Jaar Realty (December rent)</td><td class="amt" style="white-space:nowrap">$745.00</td><td style="min-width:170px"><span class="badge mailed" style="white-space:nowrap;margin:0">Mailed</span><div style="font-size:11.5px;color:var(--ink-soft);margin-top:3px;white-space:normal">mailed 12/07/2026; not cashed yet · modelled Mon 12/28/2026</div></td></tr><tr><td>4185</td><td style="min-width:200px">National Grid (Rafael’s house gas bill)</td><td class="amt" style="white-space:nowrap">$221.00</td><td style="min-width:170px"><span class="badge mailed" style="white-space:nowrap;margin:0">Mailed</span><div style="font-size:11.5px;color:var(--ink-soft);margin-top:3px;white-space:normal">mailed 12/23/2026 · modelled Wed 12/30/2026</div></td></tr><tr><td>4157</td><td style="min-width:200px">Wilson da Silva</td><td class="amt" style="white-space:nowrap">$195.20</td><td style="min-width:170px"><span class="badge printed" style="white-space:nowrap;margin:0">Printed</span><div style="font-size:11.5px;color:var(--ink-soft);margin-top:3px;white-space:normal">payroll week ending 12/12/2026; not cashed yet · modelled Mon 12/28/2026</div></td></tr>
+  </table></div>
+  <ul class="proj-list">
+    <li class="proj-total"><span>Still to leave the account (without the #4173 Antonio hold)</span><span>$19,758.80</span></li>
+    <li class="proj-total" style="border-radius:0 0 12px 12px;border-top:none"><span>All written, not cashed</span><span>$20,944.26</span></li>
+  </ul>
+
+  <div class="group-head">Checks to write next</div>
+  <ul class="proj-list">
+    <li style="flex-wrap:wrap"><span class="dot amber"></span><span class="proj-name" style="min-width:0">Payroll, week ending 12/26/2026</span><span class="proj-status" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;max-width:100%"><span class="key" style="white-space:nowrap">$15,226.21</span><span class="badge partial" style="white-space:nowrap;margin:0">Estimate</span></span><div class="info-note" style="flex:1 1 100%;font-style:normal;padding:0 0 0 19px;margin:-4px 0 0;color:var(--ink-soft)">modelled Thu 12/31/2026</div></li>
+  </ul>
+  <div class="info-note">The payroll run is an estimate.</div>
+
+  <div class="group-head">Waiting on Rafael’s OK</div>
+  <ul class="proj-list">
+    <li style="flex-wrap:wrap"><span class="dot amber"></span><span class="proj-name" style="min-width:0">Oxbow Electrical inv 1315, 70 Robin</span><span class="proj-status" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;max-width:100%"><span class="key" style="white-space:nowrap">$2,800.00</span><span class="badge partial" style="white-space:nowrap;margin:0">Needs OK</span></span><div class="info-note" style="flex:1 1 100%;font-style:normal;padding:0 0 0 19px;margin:-4px 0 0;color:var(--ink-soft)">Rafael has not approved it · handover planned Tue 12/29/2026</div></li><li style="flex-wrap:wrap"><span class="dot amber"></span><span class="proj-name" style="min-width:0">Oxbow Electrical inv 1316, 70 Robin</span><span class="proj-status" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;max-width:100%"><span class="key" style="white-space:nowrap">$3,200.00</span><span class="badge partial" style="white-space:nowrap;margin:0">Needs OK</span></span><div class="info-note" style="flex:1 1 100%;font-style:normal;padding:0 0 0 19px;margin:-4px 0 0;color:var(--ink-soft)">Rafael has not approved it · verbal change-order amount; Oxbow’s own estimate says $3,480.00 · handover planned Tue 12/29/2026</div></li><li style="flex-wrap:wrap"><span class="dot amber"></span><span class="proj-name" style="min-width:0">Hybrid Air inv 144, 193 Smith</span><span class="proj-status" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;max-width:100%"><span class="key" style="white-space:nowrap">$3,104.30</span><span class="badge pending" style="white-space:nowrap;margin:0">Not settled</span></span><div class="info-note" style="flex:1 1 100%;font-style:normal;padding:0 0 0 19px;margin:-4px 0 0;color:var(--ink-soft)">Rafael wrote “já pagamos” on 12/15/2026, then that he will not pay it for now. QBO shows $3,000.00 open. Their invoice shows $8,000.00 paid; we find only $3,000.00 that applies to it (check #4153 Hybrid Air), to confirm. No check printed. Rafael: what was paid on it, and how?</div></li>
+    <li class="proj-total"><span>Waiting on Rafael</span><span>$9,104.30</span></li>
+  </ul>
+  <div class="info-note">All three are already counted in the low.</div>
+
+  <div class="group-head">Tithe</div>
+  <ul class="proj-list">
+    <li style="flex-wrap:wrap"><span class="dot amber"></span><span class="proj-name" style="min-width:0">Tithe · Rafael’s church (week 12/21/2026–12/25/2026)</span><span class="proj-status" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;max-width:100%"><span class="key" style="white-space:nowrap">$758.00</span><span class="badge printed" style="white-space:nowrap;margin:0">Printed</span></span><div class="info-note" style="flex:1 1 100%;font-style:normal;padding:0 0 0 19px;margin:-4px 0 0;color:var(--ink-soft)">check #4186, printed 12/28/2026; Hadassa hands it to Rafael · base $7,580.01 (Andersen Thu 12/24/2026) · modelled Wed 12/30/2026</div></li>
+    <li class="proj-total"><span>Check this week</span><span>$758.00</span></li>
+  </ul>
+
+  <div class="section-title"><span class="icon">📅</span>Next weeks — daily flow through 01/21/2027</div>
+  <div class="catg-body">
+    <details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">MON 12/28/2026</span><span class="day-flow out">−$16,964.02 · EOD $32,245.90</span></summary><div class="catg-body"><div class="desc">Routine debit spend (estimate) $509.90; Hybrid Air inv 144, 193 Smith (placeholder, not printed) $3,104.30; Payroll check #4177 Luiz H de Assis $1,570.15; Payroll check #4181 Eder Fernando dos Santos $1,150.00; Tithe $6,003.65; South Shore Spray Foam, check #4170 $903.30; Payroll check #4157 Wilson da Silva $195.20; P&amp;T Flooring #4171 $2,612.50; Office rent Jaar Realty Trust $745.00; Gas $162.03; Apple $7.99.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">TUE 12/29/2026</span><span class="day-flow out">−$509.90 · EOD $31,736.00</span></summary><div class="catg-body"><div class="desc">Routine debit spend (estimate) $509.90.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">WED 12/30/2026</span><span class="day-flow out">−$1,488.90 · EOD $30,247.10</span></summary><div class="catg-body"><div class="desc">Routine debit spend (estimate) $509.90; National Grid check #4185 $221.00; Tithe $758.00.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">THU 12/31/2026</span><span class="day-flow in">$27,219.54 · EOD $57,466.64</span></summary><div class="catg-body"><div class="desc">Andersen weekly deposit $16,132.79; Routine debit spend (estimate) $509.90; Job balance · 70 Robin St $15,565.36; Job balance · 14 Guernsey St $12,003.31; Job balance · 51 Cedar St Unit C $4,880.46; Job balance · 26 Lee St $5,973.73; Payroll check Eder Fernando dos Santos (est.) $1,135.42; Oxbow Electrical inv 1275 $5,600.00; Oxbow Electrical inv 1315 $2,800.00; Oxbow Electrical inv 1316 $3,200.00; Payroll Thursday share (est.) $5,928.03; Payroll Friday rest (est.) $8,162.76.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">FRI 01/01/2027</span><span class="day-flow out">−$509.90 · EOD $56,956.74</span></summary><div class="catg-body"><div class="desc">Routine debit spend (estimate) $509.90.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">MON 01/04/2027</span><span class="day-flow out">−$1,254.90 · EOD $55,701.84</span></summary><div class="catg-body"><div class="desc">Office rent Jaar Realty Trust $745.00; Routine debit spend (estimate) $509.90.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">TUE 01/05/2027</span><span class="day-flow out">−$1,895.83 · EOD $53,806.01</span></summary><div class="catg-body"><div class="desc">Providence Mutual $167.50; Capital One statement minimum $1,218.43; Routine debit spend (estimate) $509.90.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">WED 01/06/2027</span><span class="day-flow out">−$6,198.49 · EOD $47,607.52</span></summary><div class="catg-body"><div class="desc">Sunrun Solar $233.02; Routine debit spend (estimate) $509.90.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">THU 01/07/2027</span><span class="day-flow out">−$8,973.26 · EOD $38,634.26</span></summary><div class="catg-body"><div class="desc">BILO payroll taxes $2,535.33; Routine debit spend (estimate) $509.90; Payroll Thursday share (est.) $5,928.03.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">FRI 01/08/2027</span><span class="day-flow in">$2,358.94 · EOD $40,993.20</span></summary><div class="catg-body"><div class="desc">Mortgage CC BofA $4,312.86; Andersen weekly deposit $16,132.79; Routine debit spend (estimate) $509.90; Payroll check Eder Fernando dos Santos (est.) $913.33; Payroll Friday rest (est.) $8,037.76.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">SAT 01/09/2027</span><span class="day-flow out">−$323.08 · EOD $40,670.12</span></summary><div class="catg-body"><div class="desc">M&amp;T Trailer Loan $323.08.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">SUN 01/10/2027</span><span class="day-flow out">−$58.88 · EOD $40,611.24</span></summary><div class="catg-body"><div class="desc">Prog Direct $58.88.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">MON 01/11/2027</span><span class="day-flow out">−$509.90 · EOD $40,101.34</span></summary><div class="catg-body"><div class="desc">Routine debit spend (estimate) $509.90.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">TUE 01/12/2027</span><span class="day-flow out">−$542.42 · EOD $39,558.92</span></summary><div class="catg-body"><div class="desc">New York Life small $24.53; Apple $7.99; Routine debit spend (estimate) $509.90.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">WED 01/13/2027</span><span class="day-flow out">−$2,796.57 · EOD $36,762.35</span></summary><div class="catg-body"><div class="desc">Installment Loan $673.39; Routine debit spend (estimate) $509.90.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">THU 01/14/2027</span><span class="day-flow out">−$8,194.36 · EOD $28,567.99</span></summary><div class="catg-body"><div class="desc">Citizens Auto $870.84; Associated Bank $885.59; Routine debit spend (estimate) $509.90; Payroll Thursday share (est.) $5,928.03.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">FRI 01/15/2027</span><span class="day-flow in">$7,397.33 · EOD $35,965.32</span></summary><div class="catg-body"><div class="desc">Wright Express $187.80; Andersen weekly deposit $16,132.79; Routine debit spend (estimate) $509.90; Payroll Friday rest (est.) $8,037.76.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">SUN 01/17/2027</span><span class="day-flow out">−$70.52 · EOD $35,894.80</span></summary><div class="catg-body"><div class="desc">AT&amp;T Mobile $60.52; Planet Fitness $10.00.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">MON 01/18/2027</span><span class="day-flow out">−$509.90 · EOD $35,384.90</span></summary><div class="catg-body"><div class="desc">Routine debit spend (estimate) $509.90.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">TUE 01/19/2027</span><span class="day-flow out">−$509.90 · EOD $34,875.00</span></summary><div class="catg-body"><div class="desc">Routine debit spend (estimate) $509.90.</div></div></details><details class="catg dayrow"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">WED 01/20/2027</span><span class="day-flow out">−$5,169.18 · EOD $29,705.82</span></summary><div class="catg-body"><div class="desc">Home Depot 8776 minimum $646.00; Ally Auto $400.00; New York Life large 1a $1,000.00; New York Life large 1b $1,000.00; Routine debit spend (estimate) $509.90.</div></div></details><details class="catg dayrow trough"><summary><span class="day-prefix warn" style="width:auto;margin-right:6px">THU 01/21/2027</span><span class="day-flow out">−$10,707.58 · EOD $18,998.24</span></summary><div class="catg-body"><div class="desc">Travelers $1,734.33; BILO payroll taxes $2,535.32; Routine debit spend (estimate) $509.90; Payroll Thursday share (est.) $5,928.03. <strong>Lowest day through 01/25/2027: $18,998.24</strong>.</div></div></details>
+  </div>
+  <div class="info-note">Balances include the weekly Tithe. Days with nothing modelled are left out.</div>
+  <div class="week-summary">
+    <div><div class="lbl">Start (Mon 12/28/2026)</div><div class="val net">$49.2K</div><div class="sub">available</div></div>
+    <div><div class="lbl">Window end (Mon 01/25/2027)</div><div class="val net">$23.3K</div><div class="sub">with the 12/31/2026 job balances</div></div>
+    <div><div class="lbl">Low</div><div class="val net">$19.0K</div><div class="sub">Thu 01/21/2027, with the job balances</div></div>
+  </div>
+
+  <div class="footer">Built 12/28/2026 from the live forecast and the Citizens ledger; the week is 12/21/2026–12/25/2026. Capital One = card balance $56,499.53 plus $575.85 pending. Derivation: <code>scripts/gen_rafael_weekly_2026-12-28.py</code>.</div>
+</div>
